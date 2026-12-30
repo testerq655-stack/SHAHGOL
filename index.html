@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>پنل داوری شاه‌گل</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0c1433">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="claude:search" content="پنل داوری بازی رومیزی شاه‌گل، نوعی گل یا پوچ. امتیاز، مکعب، ژتون، کارت‌ها و مرحلهٔ شاه‌گل را روی یک میز سبز و طلایی مدیریت می‌کند.">
+<style>
+:root{color-scheme:dark;--gold:#e3b95b;--gold2:#fff0bd;--deep:#8a6420;--ink:#f7eed8;--mute:#a2977c}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -10%,#3a2d10,#0c1433 45%,#050403) fixed;color:var(--ink);font:15px/1.7 Vazirmatn,Tahoma,system-ui,sans-serif}
+main{max-width:560px;margin:auto;padding:12px}
+button,input{font:inherit;color:inherit}
+button{background:linear-gradient(#211d15,#100e0a);border:1px solid #6d5426;border-radius:14px;padding:8px 12px;cursor:pointer;transition:transform .15s,box-shadow .2s}
+button:active{transform:scale(.95)}button:disabled{opacity:.3;cursor:default}
+.gold{background:linear-gradient(135deg,var(--gold2),var(--gold) 45%,var(--deep));color:#1b1203;border:0;font-weight:700;box-shadow:0 4px 18px #e3b95b44}
+input[type=text],input[type=number]{width:100%;background:#0c0a07;border:1px solid #4d3d1e;border-radius:12px;padding:9px;margin:4px 0}
+input:focus,button:focus-visible{outline:2px solid var(--gold);outline-offset:1px}
+input[type=checkbox]{width:22px;height:22px;accent-color:var(--gold)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center}
+.box{background:linear-gradient(160deg,#17140e,#0b0a07);border:1px solid #5c4722;border-radius:20px;padding:14px;margin:12px 0;box-shadow:0 12px 30px #000a,inset 0 1px #ffe8a322;text-align:center}
+h1,h2{margin:0;color:var(--gold)}h1{font-size:22px;background:linear-gradient(var(--gold2),var(--gold),var(--deep));-webkit-background-clip:text;background-clip:text;color:transparent}h2{font-size:15px;margin-bottom:8px}
+small{color:var(--mute)}
+header{display:flex;gap:8px;align-items:center}header h1{flex:1}header button{padding:4px 10px;font-size:13px}
+.score{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center;text-align:center}
+.score b{display:block;font-size:54px;line-height:1.15;color:var(--gold2);text-shadow:0 0 22px #e3b95b77}
+.score .mid{color:var(--mute);font-size:12px}
+.coin{display:inline-block;width:17px;height:17px;border-radius:50%;background:radial-gradient(circle at 35% 30%,var(--gold2),var(--gold) 50%,var(--deep));box-shadow:0 0 0 2px #5f4416 inset,0 1px 4px #000;vertical-align:-3px}
+.results{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}
+.results button{padding:12px 4px;font-weight:700;line-height:1.5}.results small{display:block;font-weight:400;font-size:11px;color:inherit;opacity:.75}
+.table{display:grid;grid-template-columns:70px 1fr 70px;gap:6px;align-items:center;padding:20px 8px;border-radius:110px/90px;border:9px solid #1c1409;background:radial-gradient(ellipse,#2b2517,#0d0b07 75%);box-shadow:0 0 0 2px var(--gold),0 0 0 6px #000,0 0 0 7px var(--deep),0 18px 40px #000,inset 0 0 50px #000}
+.side{display:flex;flex-direction:column;gap:18px;align-items:center}
+.p{text-align:center;font-size:11px;width:70px;overflow-wrap:anywhere}
+.p i{display:grid;place-items:center;width:52px;height:52px;margin:0 auto 2px;border-radius:50%;font-style:normal;font-size:21px;font-weight:700;border:2px solid var(--gold);background:radial-gradient(circle at 35% 30%,#4a3d1f,#100d07);color:var(--gold2);box-shadow:0 5px 12px #000}
+.p.keep i{background:radial-gradient(circle at 35% 30%,var(--gold2),var(--gold) 50%,var(--deep));color:#1b1203;animation:glow 2s infinite}
+.p.out{opacity:.25;text-decoration:line-through}
+@keyframes glow{50%{box-shadow:0 0 20px #e3b95b}}
+.center{text-align:center;min-width:0}
+.ring{width:128px;height:128px;margin:auto;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--gold) var(--pc),#2b2416 0)}
+.ring>div{width:112px;height:112px;border-radius:50%;background:#0b0906;display:grid;place-content:center}
+.ring b{font-size:30px;color:var(--gold2);line-height:1.2}
+.ring.low{animation:glow 1s infinite}
+.tc{display:flex;gap:4px;justify-content:center;margin:6px 0}.tc button{padding:3px 8px;font-size:12px}
+.hands{display:grid;grid-template-columns:repeat(3,44px);gap:6px;justify-content:center;margin-top:4px}
+.hand{width:44px;height:48px;padding:5px}.hand svg{width:100%;height:100%;fill:var(--gold)}
+.hand.used{background:#060503;border-style:dashed}.hand.used svg{fill:#463c28}
+.cube{width:76px;height:76px;margin:6px auto 14px;display:grid;place-items:center;font-size:40px;font-weight:700;color:#1b1203;border-radius:18px;background:linear-gradient(135deg,var(--gold2),var(--gold) 50%,var(--deep));transform:rotate(-10deg);box-shadow:6px 8px 0 #4c3610,0 14px 26px #000}
+.steps{display:flex;gap:6px;justify-content:center;margin-bottom:8px}.steps span{border:1px solid #5c4722;border-radius:20px;padding:0 14px;color:var(--mute)}.steps .on{background:var(--gold);color:#1b1203;font-weight:700}
+.big{width:100%;padding:14px;font-size:17px}
+.veil{position:fixed;inset:0;background:#000d;display:flex;align-items:flex-end;justify-content:center;z-index:9}
+.sheet{width:100%;max-width:560px;max-height:88vh;overflow:auto;background:#0d0b07;border-top:2px solid var(--gold);border-radius:26px 26px 0 0;padding:14px}
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:10px}
+.pc{display:flex;flex-direction:column;align-items:center;gap:4px;padding:12px 8px;border:2px solid var(--gold);border-radius:16px;box-shadow:inset 0 0 0 3px #0b0906,inset 0 0 0 4px var(--deep)}
+.pc .ic{font-size:30px;color:var(--gold);line-height:1.2}.pc small{font-size:11px;line-height:1.6}
+.toast{position:fixed;bottom:14px;left:14px;right:14px;max-width:530px;margin:auto;text-align:center;z-index:10;pointer-events:none}
+ol{margin:0;padding-inline-start:20px;max-height:180px;overflow:auto;text-align:right}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+body::before,body::after{content:"";position:fixed;inset:-200px 0 0;pointer-events:none;z-index:-1;background-image:radial-gradient(1.5px 1.5px at 20% 30%,#ffe9a8,transparent),radial-gradient(1px 1px at 70% 60%,#e3b95b,transparent),radial-gradient(2px 2px at 40% 80%,#e3b95b99,transparent),radial-gradient(1px 1px at 90% 15%,#fff0bd,transparent);background-size:190px 200px;animation:rise 18s linear infinite}
+body::after{background-size:130px 200px;opacity:.5;animation-duration:30s}
+@keyframes rise{to{transform:translateY(200px)}}
+.hero{text-align:center;padding:10px}.crown{width:110px;filter:drop-shadow(0 0 18px #e3b95baa);animation:float 4s ease-in-out infinite}
+.title{font-size:46px;font-weight:900;line-height:1.5;background:linear-gradient(100deg,var(--deep),var(--gold2) 30%,var(--gold) 50%,var(--gold2) 70%,var(--deep));background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 5s linear infinite}
+@keyframes float{50%{transform:translateY(-7px)}}@keyframes shine{to{background-position:-250% 0}}
+.box{position:relative;border:1px solid transparent;background:linear-gradient(160deg,#1b170f,#0a0906) padding-box,linear-gradient(135deg,#f5d88a,#4a3817 30%,#2b2111 70%,#c99a45) border-box}
+.gold{background-size:220% 100%;background-image:linear-gradient(110deg,var(--deep),var(--gold) 25%,var(--gold2) 45%,var(--gold) 65%,var(--deep));animation:shine 6s linear infinite}
+.table{position:relative;background:repeating-radial-gradient(ellipse,transparent 0 22px,#e3b95b0d 22px 23px),radial-gradient(ellipse,#33290f,#0d0b07 75%);border-width:11px;border-color:#24190a}
+.table::after{content:"";position:absolute;inset:5px;border:1px dashed #e3b95b55;border-radius:100px/80px;pointer-events:none}
+@property --a{syntax:"<angle>";inherits:false;initial-value:0deg}
+.orbit{position:absolute;inset:-13px;border-radius:118px/98px;padding:3px;background:conic-gradient(from var(--a),transparent 75%,#fff0bd,transparent);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:orbit 5s linear infinite;pointer-events:none}
+@keyframes orbit{to{--a:360deg}}
+.emblem{font-size:26px;color:var(--gold);line-height:1;margin-bottom:6px;text-shadow:0 0 14px var(--gold)}
+.p i{width:58px;height:58px;box-shadow:0 0 0 3px #0b0906,0 0 0 4px var(--deep),0 8px 16px #000}
+.ring{filter:drop-shadow(0 0 10px #e3b95b55)}
+.scene{perspective:500px;height:104px;display:grid;place-items:center}
+.cube3{width:66px;height:66px;position:relative;transform-style:preserve-3d;transform:rotateX(-22deg) rotateY(-32deg)}.roll{animation:spin 1.1s cubic-bezier(.2,.8,.2,1)}
+.cube3 span{position:absolute;inset:0;display:grid;place-items:center;font-size:34px;font-weight:800;color:#1b1203;border:2px solid #fff0bd;border-radius:10px;background:linear-gradient(135deg,var(--gold2),var(--gold) 50%,var(--deep))}
+.f{transform:translateZ(33px)}.b{transform:rotateY(180deg) translateZ(33px)}.r{transform:rotateY(90deg) translateZ(33px)}.l{transform:rotateY(-90deg) translateZ(33px)}.t{transform:rotateX(90deg) translateZ(33px)}.u{transform:rotateX(-90deg) translateZ(33px)}
+@keyframes spin{from{transform:rotateX(-382deg) rotateY(-392deg)}}
+.sheet{animation:up .35s ease-out}@keyframes up{from{transform:translateY(60px);opacity:0}}
+.pc{animation:flip .5s ease-out backwards}.pc:nth-child(2n){animation-delay:.07s}@keyframes flip{from{transform:rotateY(90deg)}}
+.enter .box,.enter .table,.enter .results{animation:up .5s ease-out backwards}
+.score b.pop{animation:pop .9s}@keyframes pop{40%{transform:scale(1.5);color:#fff}}
+.conf{position:fixed;top:-12px;width:8px;height:13px;z-index:20;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important}.conf{display:none}}
+/* art direction: Persian tilework */
+:root{--gold:#f0b63f;--gold2:#ffe6a6;--deep:#a9691c;--ink:#fbf1dc;--mute:#a9b4d0;--t0:#f0b63f;--t1:#2fc4b8}
+body{background:#0c1433 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' fill='none' stroke='%232fc4b8' stroke-opacity='.13'%3E%3Cpath d='M18 18h36v36H18zM36 11l25 25-25 25-25-25zM0 36h11M61 36h11M36 0v11M36 61v11'/%3E%3C/svg%3E") fixed;font-family:Vazirmatn,Tahoma,sans-serif}
+body::before,body::after{display:none}
+h1,h2,.title,.score b,.ring b,.big{font-family:Lalezar,Vazirmatn,Tahoma,sans-serif;font-weight:400}
+h2{font-size:20px}h1{font-size:28px}
+.title{font-size:72px;line-height:1.3;animation:none;background:none;color:var(--gold2);text-shadow:0 4px 0 #a8323e,0 8px 0 #060a1d}
+.crown{animation:none}
+button{background:#17224d;border:1px solid #46599c;border-radius:12px}
+.gold{background:var(--gold);color:#1d1204;border:0;box-shadow:0 4px 0 var(--deep);animation:none}
+input[type=text],input[type=number]{background:#0a102a;border-color:#3a4a85}
+.box{border:2px solid var(--deep);border-radius:28px 28px 12px 12px;background:#121c42;box-shadow:inset 0 0 0 4px #121c42,inset 0 0 0 5px #2fc4b855,0 10px 24px #0008}
+.team.t0{border-color:var(--t0)}.team.t1{border-color:var(--t1)}
+.t0{color:var(--t0)}.t1{color:var(--t1)}
+.score>div:first-child b{color:var(--t0)}.score>div:last-child b{color:var(--t1)}
+.table{border-radius:120px 120px 24px 24px;border:8px solid #a8323e;background:radial-gradient(circle at 50% 45%,#22336e,#101a40 75%);box-shadow:0 0 0 3px var(--gold),0 0 0 8px #0c1433,0 0 0 10px #2fc4b8,0 18px 30px #000a;padding:28px 6px;margin:20px 10px}
+.table::after{border-radius:110px 110px 16px 16px;border:2px dotted var(--gold)}.orbit{display:none}
+.side:last-child .p i{border-color:var(--t1);color:var(--t1)}
+.side:last-child .p.keep i{background:var(--t1);color:#06201d}
+.side.many{gap:6px}.many .p i{width:40px;height:40px;font-size:16px}
+.names{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:0 8px}
+.hands{grid-template-columns:repeat(auto-fit,40px)}.hand{width:40px}
+.stepper{display:flex;justify-content:center;align-items:center;gap:24px}
+.stepper button{width:54px;height:54px;font-size:28px;border-radius:50%}.stepper b{font:48px Lalezar,Tahoma,sans-serif;min-width:48px;color:var(--gold2)}
+.music{display:grid;place-content:center;width:76px;height:76px;margin:0 auto 8px;border-radius:50%;border:3px double var(--gold);background:#a8323e;font-size:20px;line-height:1.2;padding:0;position:relative;z-index:1}
+.music small{font-size:10px;color:var(--ink)}.music.on{box-shadow:0 0 18px #f0b63f99}
+.tally{display:flex;align-items:center;justify-content:center;gap:12px}.tally>b{font:44px Lalezar,Tahoma,sans-serif}
+.tally span{display:flex;flex-wrap:wrap;gap:5px;justify-content:center;max-width:220px}
+.tally i{width:16px;height:16px;transform:rotate(45deg);border:1px solid var(--gold)}.tally i.t0{background:var(--t0)}.tally i.t1{background:var(--t1)}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lalezar&family=Vazirmatn:wght@400;700&display=swap">
+</head>
+<body>
+<main id="app"></main>
+<script>
+const KEY='shahgol-v3';
+const CARDS=[
+['eye','◉','چشم تو چشم',4,'دارندهٔ گل آن را نشان می‌دهد؛ دوئل یک‌به‌یک'],
+['king','♚','شاه‌کش',7,'پیش از پخش گل؛ حذف یک بازیکن حریف'],
+['naz','✦','نازشست',4,'گل‌گیر؛ پس از پوچ درست، سرگروه دست دیگری هم پوچ می‌کند'],
+['rud','⇄','رودست','+۱','خنثی‌کردن کارت حریف'],
+['khali','✋','خالی‌بازی',1,'گل‌گیر؛ یک خالی‌بازی اضافه'],
+['box','▣','صندوقی',3,'حریف از خالی‌بازی دادن به تیم شما محروم می‌شود'],
+['bakht','☾','بختک',4,'گل‌گیر؛ یک شانس دوبارهٔ تشخیص گل'],
+['taft','⌕','تفتیش',3,'گل‌گیر؛ یک سؤال با پاسخ درست']];
+const HAND='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 11V5.5a1.5 1.5 0 013 0V10h.7V3.5a1.5 1.5 0 013 0V10h.7V4.8a1.5 1.5 0 013 0V12h.6l1.4-2.2a1.5 1.5 0 012.6 1.5l-3.6 7.4C17.300 21 15.400 22 13 22h-1c-3.600 0-6-2.500-6-6.500V8a1.500 1.500 0 013 0v3z"/></svg>';
+const fresh=()=>({phase:'setup',names:['تیم طلا','تیم شب'],n:3,players:[['','',''],['','','']],music:true,target:21,useCube:true,useCards:true,boxRule:'round',first:0,dur:60,duelDur:30,sound:true,duel:null,prices:{eye:4,king:7,naz:4,khali:1,box:3,bakht:4,taft:3},score:[0,0],coins:[0,0],keeper:0,round:1,boxed:[false,false],log:[],r:null,winner:null,ct:0});
+const newRound=()=>({used:0,extra:0,out:{},cube:null,last:null,bakht:false,started:false});
+let S=fresh(),H=[],mem=true,sheet=false,pick=null,confirmNew=false,note='',noteT,tm={end:0,left:null};
+try{const d=JSON.parse(localStorage.getItem(KEY));if(d){S=Object.assign(fresh(),d.S);H=d.H;tm=d.tm||tm}}catch(e){mem=false}
+const fa=n=>String(n).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const nm=t=>esc(S.names[t]);
+const $=i=>document.getElementById(i);
+const coin='<span class="coin"></span>';
+const btn=(a,t,c='',d=false)=>`<button class="${c}" data-a="${a}" ${d?'disabled':''}>${t}</button>`;
+function save(){try{localStorage.setItem(KEY,JSON.stringify({S,H,tm}));mem=true}catch(e){mem=false}}
+function act(fn){H.push(JSON.stringify(S));if(H.length>60)H.shift();fn();save();draw()}
+function say(m){note=m;clearTimeout(noteT);noteT=setTimeout(()=>{note='';document.querySelector('.toast')?.remove()},4500)}
+function log(m){S.log.unshift(`دور ${fa(S.round)}: ${m}`)}
+const limit=()=>(S.phase==='shah'?2*S.n:S.n)+S.r.extra;
+const tdur=()=>S.phase==='duel'?S.duelDur:S.dur;
+const left=()=>tm.end?Math.max(0,Math.ceil((tm.end-Date.now())/1000)):(tm.left??tdur());
+const clock=s=>fa(Math.floor(s/60)+':'+String(s%60).padStart(2,'0'));
+const resetTimer=()=>{tm={end:0,left:null}};
+
+function start(){S.round++;S.r=newRound();if(S.boxRule==='round')S.boxed=[false,false];S.ct=1-S.keeper;resetTimer();pick=null}
+function finish(msg){log(msg);say(msg);const top=S.score.findIndex(s=>s>=S.target-1);start();if(top>=0){S.phase='ready';S.top=top}}
+function win(t,why){S.winner=t;S.phase='over';sfx('win');resetTimer();log(`${nm(t)} برنده شد (${why})`)}
+function result(kind){const r=S.r,k=S.keeper,g=1-k,found=kind!=='no';
+ if(!found&&r.bakht){r.bakht=false;log('بختک: یک شانس دوباره');say('بختک فعال بود: یک شانس دوباره');return}
+ if(S.phase==='shah'){if(found){S.phase='duel';S.duel={type:'shah',wins:[0,0],n:0,set:1,first:k,hist:[]};resetTimer();log(`${nm(g)} شاه‌گل را گرفت`)}else win(k,'گل در شاه‌گل پیدا نشد');return}
+ const v=r.cube&&r.cube.ok?r.cube.v:null;
+ if(found){const p=v??(kind==='one'?2:0);S.score[g]+=p;S.keeper=g;finish(`${nm(g)} گل را گرفت، ${fa(p)} امتیاز`)}
+ else{const p=v??1;S.score[k]+=p;finish(`گل گرفته نشد؛ ${fa(p)} امتیاز برای ${nm(k)}`)}}
+
+function propose(n){const by=n===4?S.keeper:1-S.keeper,c=S.r.cube||{top:{}};c.v=n;c.by=by;c.ok=false;c.top[by]=n;S.r.cube=c;S.r.started=true;log(`${nm(by)} مکعب ${fa(n)}`)}
+function accept(){const c=S.r.cube;c.ok=true;const g=1-S.keeper,k=S.keeper;S.coins[g]+=c.v===6?4:2;if(c.v>=4)S.coins[k]+=2;sfx('cube');log(`مکعب ${fa(c.v)} پذیرفته شد`);say(`مکعب ${fa(c.v)} پذیرفته شد و میلی‌ها اضافه شدند`)}
+function reject(){const g=1-S.keeper,v=S.r.cube.v;S.keeper=g;finish(`مکعب ${fa(v)} رد شد؛ گل به ${nm(g)} رسید`)}
+
+const cost=id=>id==='rud'?(S.r.last?S.r.last.cost+1:null):S.prices[id];
+function canUse(id,t){const r=S.r,g=1-S.keeper,c=cost(id);
+ if(S.phase!=='play'||c===null||S.coins[t]<c)return false;
+ if(['naz','khali','bakht','taft'].includes(id))return t===g;
+ if(id==='khali'&&S.boxed[g])return false;
+ if(id==='king')return !r.started&&Object.keys(r.out).length<S.n;
+ if(id==='eye')return !(r.cube&&!r.cube.ok);
+ if(id==='rud')return t!==r.last.t&&!['rud','eye'].includes(r.last.id);
+ return true}
+function use(id){const t=S.ct,c=cost(id),name=CARDS.find(x=>x[0]===id)[2],r=S.r,l=r.last;
+ S.coins[t]-=c;const rec={id,t,cost:c};
+ if(id==='rud'){if(l.id==='khali')r.extra--;if(l.id==='box')S.boxed[1-l.t]=l.prev;if(l.id==='bakht')r.bakht=false;if(l.id==='king')delete r.out[l.p]}
+ if(id==='khali')r.extra++;
+ if(id==='box'){rec.prev=S.boxed[1-t];S.boxed[1-t]=true}
+ if(id==='bakht')r.bakht=true;
+ if(id==='eye'){S.phase='duel';S.duel={type:'eye',wins:[0,0],n:0};resetTimer()}
+ r.used=Math.min(r.used,limit());
+ r.last=rec;log(`${nm(t)} کارت «${name}»`);say(`کارت «${name}» بازی شد`)}
+function kill(p){const t=S.ct,c=cost('king');S.coins[t]-=c;S.r.out[p]=1;S.r.last={id:'king',t,cost:c,p};log(`${nm(t)} با شاه‌کش یک بازیکن را حذف کرد`)}
+
+function duelWin(w){const d=S.duel;resetTimer();sfx('win');
+ if(d.type==='shah'){d.wins[w]++;d.hist.push(w);d.n++;log(`دوئل، نوبت ${fa(d.n)}: امتیاز برای ${nm(w)}`);
+  if(d.wins[w]>S.n)win(w,'دوئل شاه‌گل');else if(d.n>=2*S.n){d.set++;d.n=0;d.wins=[0,0];d.hist=[];log('دوئل مساوی شد؛ دوئل دوباره');say('مساوی! دوئل از نو برگزار می‌شود')}return}
+ const k=S.keeper,g=1-k,c=S.r.cube,p=c&&c.ok?c.v:1;S.score[w]+=p;S.phase='play';if(w===g)S.keeper=g;S.duel=null;finish(`چشم تو چشم: ${nm(w)} برد، ${fa(p)} امتیاز`)}
+function duelBox(){const d=S.duel,s=left(),shah=d.type==='shah';let top='<p>یک بازیکن از هر تیم، رودررو</p>';
+ if(shah){const t=(d.first+d.n)%2,i=Math.floor(d.n/2);top=`<div class="tally"><b class="t0">${fa(d.wins[0])}</b><span>${Array.from({length:2*S.n},(_,j)=>`<i class="${d.hist[j]===undefined?'':'t'+d.hist[j]}"></i>`).join('')}</span><b class="t1">${fa(d.wins[1])}</b></div><p><small>${fa(S.n+1)} امتیاز برای برد${d.set>1?` · دوئل ${fa(d.set)}`:''}</small></p><p>نوبت <b class="t${t}">${esc(S.players[t][i])}</b> از ${nm(t)}<br><small>روبه‌رو: ${esc(S.players[1-t][i])}</small></p>`}
+ return `<section class="box"><h1>⚔️ ${shah?'دوئل شاه‌گل':'دوئل چشم تو چشم'}</h1>${top}
+ <div class="ring" id="ring" style="--pc:${s/tdur()*100}%"><div><b id="clk">${clock(s)}</b><small>زمان دوئل</small></div></div>
+ <div class="tc">${btn('timer',tm.end?'⏸':'▶ شروع','gold')}${btn('treset','↺')}</div><p>${shah?'امتیاز این نوبت برای:':'برندهٔ دوئل:'}</p><div class="row">${[0,1].map(t=>btn('duel:'+t,nm(t),'gold')).join('')}</div></section>`}
+function side(t){return `<div class="side ${S.n>3?'many':''}">${S.players[t].map((p,i)=>`<div class="p ${S.keeper===t?'keep':''} ${S.r.out[t+'-'+i]?'out':''}"><i>${p.startsWith('بازیکن ')?fa(i+1):esc([...p][0])}</i>${esc(p)}</div>`).join('')}</div>`}
+function scores(){const side=t=>`<div>${nm(t)} ${S.keeper===t?'💍':''}<b>${fa(S.score[t])}</b>${S.useCards||S.useCube?`${coin} ${fa(S.coins[t])} میلی`:''}</div>`;
+ return `<section class="box score">${side(0)}<div class="mid">هدف<br>${fa(S.target)}<br>دور ${fa(S.round)}</div>${side(1)}</section>`}
+function results(){const c=S.r.cube,v=c&&c.ok?c.v:null,shah=S.phase==='shah',wait=c&&!c.ok;
+ const b=(k,t,s,cl='')=>btn('res:'+k,`${t}<small>${s}</small>`,cl,wait);
+ return `<h2 style="text-align:center">نتیجهٔ نهایی دور</h2><div class="results">${b('one','گل تک‌ضرب',shah?'دوئل':fa(v??2)+' امتیاز','gold')}${b('got','گل گرفته شد',shah?'دوئل':fa(v??0)+' امتیاز')}${b('no','گل گرفته نشد',shah?'برد نگهدار':fa(v??1)+' برای نگهدار')}</div>`}
+function table(){const r=S.r,n=limit(),g=1-S.keeper,locked=S.phase!=='shah'&&S.boxed[g],s=left();
+ return `<div class="table"><i class="orbit"></i>${side(0)}<div class="center">${musicBtn()}
+ <div class="ring" id="ring" style="--pc:${s/tdur()*100}%"><div><b id="clk">${clock(s)}</b><small>زمان</small></div></div>
+ <div class="tc">${btn('dur:-15','−۱۵')}${btn('timer',tm.end?'⏸':'▶','gold')}${btn('treset','↺')}${btn('dur:15','+۱۵')}</div>
+ <small>خالی‌بازی ${fa(r.used)} از ${fa(n)}${locked?' 🔒':''}</small>
+ <div class="hands">${Array.from({length:n},(_,i)=>`<button class="hand ${i<r.used?'used':''}" data-a="hand:${i}" aria-label="خالی‌بازی ${fa(i+1)}" ${locked?'disabled':''}>${HAND}</button>`).join('')}</div>
+ </div>${side(1)}</div>`}
+function cubeBox(){if(!S.useCube||S.phase==='shah')return '';const c=S.r.cube,g=1-S.keeper;let h,msg;
+ if(!c){msg=`${nm(g)} می‌تواند مکعب بگذارد`;h=btn('cube:2','گذاشتن مکعب ۲','gold')}
+ else if(c.ok){msg='پذیرفته شد؛ ارزش این دور';h=''}
+ else{msg=`پاسخ با ${nm(1-c.by)}`;h=btn('accept','قبول','gold')+(c.v<6?btn('cube:'+(c.v+2),'افزایش به '+fa(c.v+2)):'')+(c.v!==4?btn('reject','رد'):'')}
+ return `<section class="box"><h2>مکعب</h2><div class="scene"><div class="cube3 ${roll?'roll':''}">${['f','b','r','l','t','u'].map(k=>`<span class="${k}">${c?fa(c.v):'♛'}</span>`).join('')}</div></div><div class="steps">${[2,4,6].map(n=>`<span class="${c&&c.v===n?'on':''}">${fa(n)}</span>`).join('')}</div><p>${msg}</p><div class="row">${h}</div></section>`}
+function cardSheet(){const t=S.ct;return `<div class="veil" data-a="close"><div class="sheet" data-a="stay">
+ <div class="row">${[0,1].map(i=>btn('ct:'+i,`${nm(i)} ${coin} ${fa(S.coins[i])}`,i===t?'gold':'')).join('')}${btn('close','✕')}</div>
+ ${pick!==null?`<p style="text-align:center">کدام بازیکن ${nm(1-t)} حذف شود؟</p><div class="row">${S.players[1-t].map((p,i)=>S.r.out[(1-t)+'-'+i]?'':btn('kill:'+(1-t)+'-'+i,esc(p),'gold')).join('')}${btn('nokill','انصراف')}</div>`:
+ `<div class="cards">${CARDS.map(([id,ic,n,p,d])=>`<button class="pc" data-a="use:${id}" ${canUse(id,t)?'':'disabled'}><span class="ic">${ic}</span><b>${n}</b><small>${d}</small><span>${coin} ${fa(cost(id)??p)}</span></button>`).join('')}</div>`}</div></div>`}
+
+const CROWN='<svg class="crown" viewBox="0 0 120 80" aria-hidden="true"><defs><linearGradient id="gg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff3c4"/><stop offset=".5" stop-color="#e3b95b"/><stop offset="1" stop-color="#8a6420"/></linearGradient></defs><path fill="url(#gg)" d="M12 62 6 18l28 20L60 6l26 32 28-20-6 44z"/><rect fill="url(#gg)" x="14" y="67" width="92" height="9" rx="4"/><circle cx="6" cy="16" r="5" fill="url(#gg)"/><circle cx="60" cy="6" r="5" fill="url(#gg)"/><circle cx="114" cy="16" r="5" fill="url(#gg)"/></svg>';
+function setup(){const inp=(id,v,l)=>`<input type="text" id="${id}" value="${esc(v)}" placeholder="${l}" aria-label="${l}">`;
+ const chk=(id,v,l)=>`<label class="row"><input type="checkbox" id="${id}" ${v?'checked':''}> ${l}</label>`;
+ return `<div class="hero">${CROWN}<div class="title">شاه‌گل</div><small>میز داوری</small></div><section class="box"><h2>تعداد بازیکن هر تیم</h2><div class="stepper">${btn('np:-1','−','',S.n<=1)}<b>${fa(S.n)}</b>${btn('np:1','+','gold',S.n>=8)}</div><small>${fa(S.n)} خالی‌بازی در هر دور · سقف دوئل ${fa(2*S.n)}</small></section>${[0,1].map(t=>`<section class="box team t${t}"><h2>تیم ${fa(t+1)}</h2>${inp('n'+t,S.names[t],'نام تیم')}${`<div class="names">${Array.from({length:S.n},(_,i)=>inp(`p${t}${i}`,S.players[t][i]||'','اسم بازیکن '+fa(i+1))).join('')}</div>`}</section>`).join('')}
+ <section class="box"><h2>تنظیمات مسابقه</h2><label>امتیاز نهایی<input type="number" id="target" min="3" max="99" value="${S.target}"></label><label>زمان هر نوبت (ثانیه)<input type="number" id="dur" min="15" max="600" step="15" value="${S.dur}"></label>
+ <label>زمان دوئل (ثانیه)<input type="number" id="duelDur" min="5" max="300" value="${S.duelDur}"></label>
+ <details><summary>قیمت کارت‌ها (میلی)</summary>${CARDS.filter(c=>c[0]!=='rud').map(c=>`<label>${c[2]}<input type="number" id="pr-${c[0]}" min="0" max="30" value="${S.prices[c[0]]}"></label>`).join('')}<small>رودست: قیمت کارت حریف + ۱</small></details>
+ ${chk('useCube',S.useCube,'مکعب فعال باشد')}${chk('useCards',S.useCards,'کارت‌ها فعال باشند')}
+ <label class="row"><input type="checkbox" id="boxm" ${S.boxRule==='match'?'checked':''}> صندوقی تا پایان مسابقه بماند</label>
+ <p>شروع‌کننده (گل‌نگهدار)</p><div class="row">${[0,1].map(t=>`<label><input type="radio" name="first" value="${t}" ${S.first===t?'checked':''}> تیم ${fa(t+1)}</label>`).join('')}${btn('flip','🪙 قرعه')}</div>
+ <p><small>میلی فقط از مکعب به دست می‌آید؛ بدون مکعب، کارتی خریدنی نیست.</small></p></section>${btn('go','شروع مسابقه','gold big')}`}
+
+function body(){
+ if(S.phase==='setup')return setup();
+ const pickTeam=(a)=>`<div class="row">${[0,1].map(t=>btn(a+':'+t,nm(t),'gold')).join('')}</div>`;
+ if(S.phase==='over')return scores()+musicBtn()+`<section class="box"><h1>🏆 ${nm(S.winner)}</h1><p>برندهٔ مسابقه</p>${btn('new',confirmNew?'تأیید':'مسابقهٔ تازه','gold')}</section>`;
+ if(S.phase==='ready')return scores()+musicBtn()+`<section class="box"><h1>👑 شاه‌گل</h1><p>${nm(S.top)} به ${fa(S.score[S.top])} رسید و گل را نگه می‌دارد.<br>${nm(1-S.top)} گل‌گیر است.</p><div class="row">${btn('shah','شروع شاه‌گل','gold')}</div>${S.score[S.top]>=S.target?`<p>${btn('end','پایان با همین امتیاز')}</p>`:''}</section>`;
+ if(S.phase==='duel')return scores()+musicBtn()+duelBox();
+ return scores()+(S.phase==='shah'?`<section class="box"><h2>👑 شاه‌گل: ${fa(2*S.n)} خالی‌بازی، بدون پوچ</h2></section>`:'')+results()+table()+cubeBox()+(S.useCards&&S.phase==='play'?`<p>${btn('open',`♠ کارت‌ها ${coin}`,'gold big')}</p>`:'')+(sheet?cardSheet():'')}
+
+let seen=[0,0],lastPhase='',lastCube=0,roll=false;
+function draw(){const cv=S.r?.cube?.v||0;roll=cv!==lastCube&&cv>0;lastCube=cv;const changed=lastPhase!==S.phase;lastPhase=S.phase;$('app').className=changed?'enter':'';$('app').innerHTML=`<header><h1>♛ شاه‌گل</h1><small>${navigator.onLine?'● آنلاین':'○ آفلاین'}</small>${btn('snd',S.sound?'🔊':'🔇')}${btn('undo','↩','',!H.length)}${S.phase!=='setup'&&S.phase!=='over'?btn('new',confirmNew?'پاک شود؟':'از نو'):''}</header>
+ ${mem?'':'<small>⚠️ ذخیره ممکن نیست؛ صفحه را نبندید.</small>'}${body()}
+ ${S.phase==='setup'?'':`<section class="box"><h2>گزارش</h2><ol reversed>${S.log.map(l=>`<li>${l}</li>`).join('')}</ol></section>`}
+ ${note?`<div class="toast"><div class="box">${note}</div></div>`:''}`;
+ document.querySelectorAll('.score b').forEach((el,i)=>{if(S.score[i]>seen[i])el.classList.add('pop')});seen=[...S.score];
+ if(changed&&S.phase==='over')confetti();syncMusic()}
+function confetti(){for(let i=0;i<90;i++){const e=document.createElement('i');e.className='conf';e.style.cssText=`left:${Math.random()*100}%;animation-delay:${Math.random()}s;animation-duration:${2+Math.random()*2}s;background:${['#fff0bd','#e3b95b','#8a6420'][i%3]}`;document.body.append(e);setTimeout(()=>e.remove(),5200)}}
+
+let ac;
+function audio(){try{ac=ac||new AudioContext();ac.resume()}catch(e){}return ac}
+function tone(f,at,len,type='sine',vol=.25){const c=audio();if(!c)return;const o=c.createOscillator(),g=c.createGain(),t=c.currentTime+at;o.type=type;o.frequency.setValueAtTime(f,t);g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.001,t+len);o.connect(g).connect(c.destination);o.start(t);o.stop(t+len)}
+const SFX={start:[[392,0],[523,.12],[784,.24,.5]],hand:[[180,0,.18,'triangle',.5],[660,.09,.25]],tick:[[1000,0,.07,'square',.12]],end:[[880,0],[880,.3],[880,.6,.5]],cube:[[523,0],[659,.1],[988,.2,.4]],win:[[523,0],[659,.15],[784,.3],[1047,.45,.8]]};
+function sfx(n){if(S.sound)SFX[n].forEach(([f,at,len=.2,type,vol])=>tone(f,at,len,type,vol))}
+function beep(){sfx('end');navigator.vibrate&&navigator.vibrate([200,100,200])}
+const au=['song1.mp3','song2.mp3'].map(src=>{const a=new Audio(src);a.loop=true;a.preload='auto';a.volume=.7;a.onplay=a.onpause=()=>paintMusic();a.onerror=()=>say('فایل موسیقی پیدا نشد: '+src);return a});
+const wanted=()=>S.phase==='shah'||(S.phase==='duel'&&S.duel?.type==='shah')||S.phase==='ready'?1:0;
+const mLabel=()=>au[wanted()].paused?'▶<small>موسیقی</small>':'❚❚<small>قطع موسیقی</small>';
+function musicBtn(){return `<button class="music ${au[wanted()].paused?'':'on'}" data-a="music">${mLabel()}</button>`}
+function paintMusic(){const b=document.querySelector('.music');if(b){b.innerHTML=mLabel();b.classList.toggle('on',!au[wanted()].paused)}}
+function syncMusic(){const on=S.music&&S.phase!=='setup',w=wanted();au.forEach((a,i)=>{if(!on||i!==w)a.pause()});if(on&&au[w].paused)au[w].play().catch(()=>{})}
+let lastTick;
+setInterval(()=>{if(!tm.end)return;const s=left();if($('clk')){$('clk').textContent=clock(s);$('ring').style.setProperty('--pc',s/tdur()*100+'%');$('ring').classList.toggle('low',s<=10)}if(s&&s<=5&&s!==lastTick){lastTick=s;sfx('tick')}if(!s){tm={end:0,left:0};save();beep();say('⏰ وقت تمام شد');draw()}},250);
+
+function readSetup(){S.names=[0,1].map(t=>$('n'+t).value.trim()||fresh().names[t]);S.players=[0,1].map(t=>Array.from({length:S.n},(_,i)=>$(`p${t}${i}`)?.value??S.players[t][i]??''));
+ S.target=Math.min(99,Math.max(3,+$('target').value||21));S.dur=Math.min(600,Math.max(15,+$('dur').value||60));const lim=(i,a,b,d)=>{const v=parseInt($(i).value,10);return Number.isNaN(v)?d:Math.min(b,Math.max(a,v))};S.duelDur=lim('duelDur',5,300,30);S.prices=Object.fromEntries(Object.keys(S.prices).map(k=>[k,lim('pr-'+k,0,30,S.prices[k])]));S.useCube=$('useCube').checked;S.useCards=$('useCards').checked;S.boxRule=$('boxm').checked?'match':'round';S.first=+document.querySelector('[name=first]:checked').value}
+
+$('app').addEventListener('input',()=>{if(S.phase==='setup'){readSetup();save()}});
+$('app').addEventListener('click',e=>{const el=e.target.closest('[data-a]');if(!el||el.disabled)return;
+ const [a,x]=el.dataset.a.split(':');
+ if(a==='stay')return;
+ if(a!=='new')confirmNew=false;
+ if(a==='snd'){S.sound=!S.sound;save();return draw()}
+ if(a==='music'){S.music=au[wanted()].paused;save();return draw()}
+ if(a==='open'){sheet=true;return draw()}
+ if(a==='close'){sheet=false;pick=null;return draw()}
+ if(a==='ct'){S.ct=+x;pick=null;return draw()}
+ if(a==='nokill'){pick=null;return draw()}
+ if(a==='timer'){if(tm.end)tm={end:0,left:left()};else{try{ac=ac||new AudioContext();ac.resume()}catch(e){}tm={end:Date.now()+(left()||tdur())*1000,left:null};sfx('start')}save();return draw()}
+ if(a==='treset'){resetTimer();save();return draw()}
+ if(a==='dur'){S.dur=Math.min(600,Math.max(15,S.dur+ +x));resetTimer();save();return draw()}
+ if(a==='undo'){const m=S.music;S=JSON.parse(H.pop());S.music=m;resetTimer();sheet=false;pick=null;note='';save();return draw()}
+ if(a==='new'){if(!confirmNew&&S.phase!=='over'){confirmNew=true;return draw()}const o=S;S=fresh();for(const k of['names','players','target','dur','duelDur','n','music','prices','sound','useCube','useCards','boxRule','first'])S[k]=o[k];H=[];confirmNew=false;resetTimer();save();return draw()}
+ if(a==='flip'){readSetup();S.first=Math.random()<.5?0:1;say('قرعه: '+nm(S.first));save();return draw()}
+ if(a==='np'){readSetup();S.n=Math.min(8,Math.max(1,S.n+ +x));save();return draw()}
+ if(a==='go'){readSetup();return act(()=>{S.music=true;S.players=S.players.map(p=>p.map((n,i)=>n.trim()||'بازیکن '+fa(i+1)));S.keeper=S.first;S.ct=1-S.first;S.r=newRound();S.phase='play';resetTimer()})}
+ if(a==='use'&&x==='king'){pick=1;return draw()}
+ act(()=>{
+  if(a==='hand'){const i=+x;if(i>=S.r.used){sfx('hand');S.r.used++;S.r.started=true}else S.r.used--}
+  if(a==='res')result(x);
+  if(a==='cube')propose(+x);
+  if(a==='accept')accept();
+  if(a==='reject')reject();
+  if(a==='use'){use(x);sheet=false}
+  if(a==='kill'){kill(x);pick=null;sheet=false}
+  if(a==='shah'){S.keeper=S.top;S.phase='shah';S.r=newRound();resetTimer()}
+  if(a==='end')win(S.top,'رسیدن به امتیاز نهایی');
+  if(a==='duel')duelWin(+x)})});
+document.addEventListener('click',e=>{if(!e.target.closest('[data-a]'))syncMusic()});
+addEventListener('online',draw);addEventListener('offline',draw);
+draw();
+</script>
+<script>if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{})</script>
+</body>
+</html>
